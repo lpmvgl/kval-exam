@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}Удаление{% endblock %}
+{% block body %}
+<div class="alert alert-warning" style="max-width: 560px">
+    <h5 class="mb-3">Удалить элемент «{{ object }}»?</h5>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Да, удалить</button>
+        <a class="btn btn-secondary" href="{% url 'entry-list' %}">Нет, вернуться</a>
+    </form>
+</div>
+{% endblock %}

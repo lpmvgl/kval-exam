@@ -1,0 +1,30 @@
+{% extends "core/base.html" %}
+{% block title %}Форма элемента{% endblock %}
+{% block body %}
+<div class="card shadow-sm border-0" style="max-width: 560px">
+    <div class="card-header text-white" style="background-color:#4f46e5">
+        {% if object %}Изменение элемента{% else %}Новый элемент{% endif %}
+    </div>
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                {% if field.widget_type == 'checkbox' %}
+                    <div class="form-check form-switch mb-3">
+                        {{ field }}
+                        <label class="form-check-label ms-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    </div>
+                {% else %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <button class="btn btn-success" type="submit">Сохранить</button>
+            <a class="btn btn-outline-secondary" href="{% url 'entry-list' %}">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
